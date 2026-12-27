@@ -1,4 +1,4 @@
-/* 대전세븐나이트 영탁 — 인터랙션 + 자연체류 보조 */
+/* 인터랙션 + 자연체류 보조 */
 
 (function () {
   'use strict';
@@ -48,37 +48,6 @@
     });
   }
 
-  // === 4. 페이지 떠나려 할 때 마지막 안내 (모바일 제외) ===
-  // 데스크톱에서 탭 닫으려 할 때 한 번 더 자연스럽게 어필
-  var bounced = false;
-  document.addEventListener('mouseleave', function (e) {
-    if (bounced) return;
-    if (e.clientY < 0) {
-      bounced = true;
-      var box = document.createElement('div');
-      box.setAttribute('role', 'dialog');
-      box.setAttribute('aria-label', '예약 안내');
-      box.style.cssText = [
-        'position:fixed','inset:0','background:rgba(0,0,0,.85)',
-        'display:flex','align-items:center','justify-content:center',
-        'z-index:9999','padding:20px','animation:fade .2s'
-      ].join(';');
-      box.innerHTML =
-        '<div style="background:#1a0810;border:2px solid #ffd84d;border-radius:16px;max-width:420px;padding:30px;text-align:center;color:#fff">' +
-          '<h3 style="margin:0 0 10px;color:#ffd84d;font-size:24px">잠깐!</h3>' +
-          '<p style="margin:0 0 20px">대전세븐나이트 자리, 지금 비어있습니다.<br>전화 한 통이면 끝.</p>' +
-          '<a href="tel:01077700869" style="display:block;background:linear-gradient(90deg,#ff2d55,#ff6b00);color:#fff;padding:16px;border-radius:12px;font-weight:900;text-decoration:none;font-size:18px">☎ 010-7770-0869 통화</a>' +
-          '<button id="seven-close" style="margin-top:14px;background:transparent;color:#999;border:0;cursor:pointer;font-size:14px">닫기</button>' +
-        '</div>';
-      document.body.appendChild(box);
-      box.addEventListener('click', function (ev) {
-        if (ev.target === box || ev.target.id === 'seven-close') {
-          box.remove();
-        }
-      });
-    }
-  });
-
   // === 5. 통화 즉시 연결 안전장치 (iOS Safari 일부 차단 방지) ===
   document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
     a.addEventListener('click', function () {
@@ -90,7 +59,7 @@
   // === 6. 페이지 로드 후 가벼운 페이지뷰 신호 (GA가 있으면) ===
   if (window.gtag) {
     window.gtag('event', 'page_view', {
-      page_title: '대전세븐나이트 영탁',
+      page_title: document.title,
       page_path: location.pathname
     });
   }

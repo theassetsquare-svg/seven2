@@ -9,7 +9,7 @@ const STUFF = 2.5;   // 초과 시 보정
 const TARGET = 2.3;  // 보정 후 목표 상한
 
 // 의미 동등 변형 (구글 BERT/네이버 DIA가 동일 의미로 인식)
-const VARIATIONS = ['세븐나이트', '둔산동 세븐나이트', '저희 매장', '저희', '본 매장', '여기'];
+const VARIATIONS = ['세븐나이트', '이곳', '가게', '여기'];
 
 function walk(d, a = []) {
   for (const f of fs.readdirSync(d)) {
